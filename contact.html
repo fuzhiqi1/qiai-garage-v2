@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>蕲艾汽修智能体 V2.0 — 联系我</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#fff}
+.card{background:rgba(255,255,255,.95);border-radius:20px;padding:40px 32px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.logo{font-size:42px;margin-bottom:8px}
+h1{font-size:22px;font-weight:800;color:#1f2937;margin-bottom:4px}
+.sub{font-size:14px;color:#6b7280;margin-bottom:24px}
+.price-tag{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:4px 16px;border-radius:9999px;font-size:14px;font-weight:700;margin-bottom:24px}
+.qr-box{background:#f3f4f6;border-radius:12px;padding:20px;margin-bottom:20px;position:relative}
+.qr-box img{width:200px;height:200px;display:block;margin:0 auto}
+.qr-label{font-size:13px;color:#6b7280;margin-top:8px}
+.contact-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;background:#f3f4f6;border-radius:12px;padding:14px 16px}
+.contact-row .icon{font-size:28px}
+.contact-row .text{font-size:18px;font-weight:700;color:#1f2937;letter-spacing:1px}
+.copy-btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;transition:all .2s}
+.copy-btn:hover{background:#1d4ed8}
+.copy-btn.copied{background:#16a34a}
+.btn-row{display:flex;gap:10px;margin-bottom:20px}
+.btn-tel{flex:1;background:#10b981;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-tel:hover{background:#059669}
+.btn-copy-all{flex:1;background:#f3f4f6;color:#374151;padding:14px;border-radius:12px;border:none;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-copy-all:hover{background:#e5e7eb}
+.features{text-align:left;margin-top:16px}
+.features-title{font-size:13px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.feature-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;color:#4b5563}
+.feature-item::before{content:'✓';color:#16a34a;font-weight:700}
+.footer{text-align:center;margin-top:24px}
+.footer p{font-size:13px;color:rgba(255,255,255,.7)}
+.footer a{color:#93c5fd;text-decoration:none}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">🔧</div>
+  <h1>蕲艾汽修智能体 V2.0</h1>
+  <p class="sub">全行业汽修管理 · 终身买断 ¥1,999</p>
+  <div class="price-tag">📞 添加微信 · 免费试用</div>
+
+  <!-- QQ号对应的微信号区域，显示手机号作为联系方式 -->
+  <div class="contact-row">
+    <span class="icon">📱</span>
+    <span class="text" id="phoneDisplay">13972746761</span>
+    <button class="copy-btn" onclick="copyPhone()" id="copyBtn">复制</button>
+  </div>
+
+  <div class="btn-row">
+    <a href="tel:13972746761" class="btn-tel">📞 拨打电话</a>
+    <button class="btn-copy-all" onclick="copyAll()">📋 复制全部</button>
+  </div>
+
+  <p style="font-size:13px;color:#9ca3af;margin-bottom:20px;">
+    ⏰ 工作时间秒回 · 非工作时间 24h 内
+  </p>
+
+  <div class="features">
+    <div class="features-title">🔧 本软件功能</div>
+    <div class="feature-item">AI 智能对话 — 说人话就开单查库存</div>
+    <div class="feature-item">维修工单 — 开单→派工→领料→结算</div>
+    <div class="feature-item">配件进销存 — 库存预警+AI比价</div>
+    <div class="feature-item">财务报表 — 日/月营收自动统计</div>
+    <div class="feature-item">DTC故障码查询 + 会员管理</div>
+    <div class="feature-item">双击即用，数据本地，终身买断 ¥1,999</div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>🔧 蕲艾汽修智能体 V2.0</p>
+  <p style="margin-top:4px;">
+    <a href="https://fuzhiqi1.github.io/qiai-garage-v2/" target="_blank">🌐 查看产品官网</a>
+  </p>
+  <p style="margin-top:4px;font-size:12px;">© 2026 蕲艾汽修 · 保留所有权利</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function copyPhone() {
+  navigator.clipboard.writeText('13972746761').then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+    showToast('已复制手机号');
+  }).catch(() => {
+    // fallback
+    const el = document.createElement('textarea');
+    el.value = '13972746761';
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('已复制手机号');
+  });
+}
+
+function copyAll() {
+  const text = '蕲艾汽修智能体 V2.0 — 全行业汽修管理\n' +
+    '终身买断 ¥1,999\n' +
+    '📱 微信/电话：13972746761\n' +
+    '💬 QQ：295086881\n' +
+    '🌐 官网：https://fuzhiqi1.github.io/qiai-garage-v2/\n\n' +
+    '功能：AI对话 · 维修工单 · 配件库存 · 财务 · 会员 · DTC故障码\n' +
+    '双击即用 · 数据本地 · 7天免费试用';
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('已复制全部信息 📋');
+  }).catch(() => {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('已复制全部信息 📋');
+  });
+}
+</script>
+</body>
+</html>
